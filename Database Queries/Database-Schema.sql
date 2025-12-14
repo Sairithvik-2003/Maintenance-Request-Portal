@@ -1,0 +1,52 @@
+CREATE TABLE Users (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL,
+    PasswordHash TEXT NOT NULL,
+    Role ENUM('resident', 'staff', 'admin') NOT NULL,
+    Status VARCHAR(20) DEFAULT 'Active',
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Categories (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100) UNIQUE NOT NULL,
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE MaintenanceRequests (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    ResidentId INT NOT NULL,
+    CategoryId INT NULL,
+    Title VARCHAR(255) NOT NULL,
+    Description TEXT NOT NULL,
+    ApartmentNumber VARCHAR(20) NOT NULL,
+    Status ENUM('Assigned','Pending', 'InProgress', 'Completed', 'Cancelled') NOT NULL,
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UpdatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    AssignedTo INT NULL,
+    FOREIGN KEY (ResidentId) REFERENCES Users(Id),
+    FOREIGN KEY (CategoryId) REFERENCES Categories(Id),
+    FOREIGN KEY (AssignedTo) REFERENCES Users(Id)
+);
+
+CREATE TABLE WorkNotes (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    RequestId INT NOT NULL,
+    StaffId INT NOT NULL,
+    Note TEXT NOT NULL,
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (RequestId) REFERENCES MaintenanceRequests(Id),
+    FOREIGN KEY (StaffId) REFERENCES Users(Id)
+);
+
+CREATE TABLE Feedback (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    RequestId INT NOT NULL,
+    ResidentId INT NOT NULL,
+    Rating INT CHECK (Rating BETWEEN 1 AND 5),
+    Comment TEXT NULL,
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (RequestId) REFERENCES MaintenanceRequests(Id),
+    FOREIGN KEY (ResidentId) REFERENCES Users(Id)
+);

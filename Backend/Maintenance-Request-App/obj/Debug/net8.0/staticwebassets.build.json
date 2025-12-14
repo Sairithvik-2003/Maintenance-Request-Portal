@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "lEk5/gcBhdGj5ZAZaU+R1nzNfvihVnFXyeS0mKZ4yjk=",
+  "Source": "Maintenance-Request-App",
+  "BasePath": "_content/Maintenance-Request-App",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
